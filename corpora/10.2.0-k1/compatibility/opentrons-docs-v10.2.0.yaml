@@ -1,0 +1,19 @@
+source_key: opentrons_docs
+target_release: v10.2.0
+status: validated
+relationship: docs-deploy-tag-for-10.2.x
+validated_on: "2026-12-16"
+notes: >
+  Pinned to mkdocs-2026-12-14 (commit d8e2541e5b8cb65be0c873f085ac2b69cea1ca7b),
+  the latest production MkDocs deploy, on branch docs-release-10.2.0. The
+  monorepo site (docs/mkdocs.yml) publishes apiLevel 2.31 and
+  robot_stack_version 10.2.0, including the version table row 2.31 / 10.2.0
+  and the Vacuum Module manual. Chosen over the docs tree inside tag v10.2.0,
+  whose docs/mkdocs.yml still reports apiLevel 2.30 and robot_stack_version
+  10.0.0. Also later than mkdocs-2026-10-21, which still published 2.30 / 10.0.0.
+known_gaps:
+  - Docs deploy commit differs from software tag commit
+  - Standalone docs/python-api/mkdocs.yml on this tag still says apiLevel 2.30
+    and robot_stack_version 10.0.0; the corpus renders the monorepo site
+  - liquid-class-tables/*.md are generated projections of shared-data; prefer
+    shared-data entities as normative if table and definition diverge

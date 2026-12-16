@@ -22,7 +22,7 @@ Opentrons repository, its MkDocs config, or its deploy workflow is changed.
 ## Quick start
 
 ```bash
-just docs-build      # render mkdocs-2026-09-30 and write dist/canonical-docs
+just docs-build      # render mkdocs-2026-12-14 and write dist/canonical-docs
 just docs-validate   # checksums, inventory, section graph, content hashes
 DOC=python-api/pipettes/loading/ just docs-inspect
 just test-integration  # checks canonical/ in the latest built package
@@ -32,12 +32,12 @@ Direct CLI:
 
 ```bash
 uv run opentrons-knowledge docs build \
-  --manifest corpora/10.0.0-k2/source-manifest.yaml \
+  --manifest corpora/10.2.0-k1/source-manifest.yaml \
   --opentrons-repo ../opentrons \
   --output dist/canonical-docs
 
 # Pick a revision without a manifest (tag, branch, or SHA)
-uv run opentrons-knowledge docs build --ref mkdocs-2026-09-30 --opentrons-repo ../opentrons
+uv run opentrons-knowledge docs build --ref mkdocs-2026-12-14 --opentrons-repo ../opentrons
 
 # Extract from an already rendered site (no build)
 uv run opentrons-knowledge docs build --site ../opentrons/docs/site --opentrons-repo ../opentrons

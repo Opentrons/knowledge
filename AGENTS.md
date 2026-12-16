@@ -30,8 +30,8 @@ The product is the **corpus artifact** (same bytes as a directory, shipped as
    `raw/protocol_designer/`. No embeddings are shipped.
 
 ```bash
-opentrons-knowledge unpack opentrons-knowledge-10.0.0-k5.tar.zst --output dist
-# or: opentrons-knowledge pull 10.0.0-k5 --output dist
+opentrons-knowledge unpack opentrons-knowledge-10.2.0-k1.tar.zst --output dist
+# or: opentrons-knowledge pull 10.2.0-k1 --output dist
 ```
 
 The on-disk layout is the API. Register two search tools over the local
@@ -58,4 +58,4 @@ Examples and AI guides must not override symbols or shared-data.
 ## Cite sources
 
 Prefer commit-pinned `source_url` fields on records, plus the corpus version
-from `manifest.yaml` (currently `10.0.0-k5`). See `docs/agent-usage.md`.
+from `manifest.yaml` (currently `10.2.0-k1`). See `docs/agent-usage.md`.

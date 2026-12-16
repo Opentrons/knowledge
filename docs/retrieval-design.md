@@ -1,6 +1,6 @@
 # Design: Shipping Chunks, Indexes, and Retrieval Experiments
 
-Status: **accepted** for `10.0.0-k3` (BM25 only) and still what `10.0.0-k5` ships. Results and the reasoning
+Status: **accepted** for `10.0.0-k3` (BM25 only) and still what `10.2.0-k1` ships. Results and the reasoning
 behind the shipped configuration are in
 [retrieval-experiments.md](retrieval-experiments.md).
 

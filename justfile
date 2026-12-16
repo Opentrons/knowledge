@@ -70,7 +70,7 @@ ci: lint typecheck test fixture-corpus
 # Canonical docs corpus (rendered MkDocs HTML)
 # -----------------------------------------------------------------------------
 
-docs_manifest := "corpora/10.0.0-k2/source-manifest.yaml"
+docs_manifest := "corpora/10.2.0-k1/source-manifest.yaml"
 
 # Render the pinned Opentrons MkDocs site into dist/.work (isolated checkout)
 docs-build-site:
@@ -98,7 +98,14 @@ docs-inspect:
 # Retrieval (documents, chunks, HDE-native BM25 index)
 # -----------------------------------------------------------------------------
 
-retrieval_corpus := "dist/opentrons-knowledge-10.0.0-k5"
+retrieval_corpus := "dist/opentrons-knowledge-10.2.0-k1"
+
+# Build the 10.2.0-k1 corpus (v10.2.0 shared-data and protocol API, mkdocs-2026-12-14)
+build-10-2-0-k1:
+    {{ python }} opentrons-knowledge build \
+        --manifest corpora/10.2.0-k1/source-manifest.yaml \
+        --opentrons-repo {{ opentrons_repo }} \
+        --output dist
 
 # Build the 10.0.0-k5 corpus (k4 plus evaluated Protocol Designer compatibility JSON)
 build-10-0-0-k5:

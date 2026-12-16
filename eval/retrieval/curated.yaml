@@ -259,7 +259,7 @@ queries:
     category: protocol_api
     query: serial dilution down a row of a plate
     relevant:
-      - doc:python-api/examples/#dilution
+      - doc:python-api/examples/liquid-handling/#dilution
       - doc:python-api/tutorial/
       - guide:serial_dilution_examples.md
   - query_id: c-api-039

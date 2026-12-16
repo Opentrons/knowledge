@@ -1,0 +1,23 @@
+source_key: opentrons_ai_v1
+target_release: v10.2.0
+status: partially-validated
+relationship: latest-ai-server-tag
+validated_on: "2026-12-16"
+notes: >
+  Curated Opentrons AI v1 protocol guides from the latest deployed
+  opentrons-ai-server tag ai-server@0.0.24 (commit
+  84745e8c1bb147a44975a89c42e0dfec4b248134). Protocol Designer subtree (pd/)
+  is excluded and must not appear in the corpus. The files under
+  opentrons-ai-server/api/storage/docs are unchanged from ai-server@0.0.22.
+  Hold publication of 10.2.0-k1 until
+  https://github.com/Opentrons/opentrons/pull/22898 merges and a new
+  ai-server tag is deployed, then replace this pin with that tag. The pull
+  request syncs these guides to mkdocs-2026-12-14 (Vacuum Module, split
+  examples, and liquid-class pages).
+known_gaps:
+  - Guides are not automatically version-gated to Protocol API releases
+  - AI server tag is independent of the robot-stack v10.2.0 pin
+  - Official MkDocs for 10.2.0 documents apiLevel 2.31; this deployed tag
+    still has the pre-sync guides
+  - The guide sync is open in Opentrons/opentrons#22898 and is not in a
+    deployed ai-server tag yet
