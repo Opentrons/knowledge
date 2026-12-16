@@ -231,6 +231,10 @@ def test_load_real_1020_k1_manifest() -> None:
     assert manifest.sources["opentrons_docs"].compatibility.target_release == "v10.2.0"
     assert manifest.sources["opentrons_ai_v1"].tag == "ai-server@0.0.24"
     assert manifest.sources["opentrons_ai_v1"].commit.startswith("84745e8c")
+    assert (
+        manifest.sources["opentrons_ai_v1"].compatibility.status
+        == CompatibilityStatus.PARTIALLY_VALIDATED
+    )
     assert "pd" in "".join(manifest.sources["opentrons_ai_v1"].exclude_paths)
     designer = manifest.sources["protocol_designer"]
     assert designer.tag == "protocol-designer@9.0.1"

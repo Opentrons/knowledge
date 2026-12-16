@@ -31,9 +31,14 @@ On 2026-12-16 the latest production `protocol-designer@X.Y.Z` tag is still
 ignored. The pin is independent of the robot-stack `v10.2.0` pin. Predicates
 run the v9.0.1 functions against shared-data `v10.2.0`.
 
-The latest `ai-server@*` tag is `ai-server@0.0.24`. Files under
+The latest deployed `ai-server@*` tag is `ai-server@0.0.24`. Files under
 `opentrons-ai-server/api/storage/docs` are unchanged from `ai-server@0.0.22`.
-`pd/` stays excluded.
+`pd/` stays excluded. That tag does not include the guide sync in
+[Opentrons/opentrons#22898](https://github.com/Opentrons/opentrons/pull/22898),
+which updates these guides to `mkdocs-2026-12-14`. Do not publish this corpus
+until that pull request merges and the next `ai-server@*` tag is deployed.
+Replace this pin with that tag before publication. The pin is
+`partially-validated` until then.
 
 ## What changed from 10.0.0-k5
 
@@ -84,7 +89,8 @@ is in search. `python-api/reference/vacuum/` stays excluded.
 ### Unchanged pins
 
 - Protocol Designer tag and commit, and the raw TypeScript paths
-- AI v1 guide file bytes (`pd/` still excluded)
+- AI v1 guide file bytes on the deployed tag (`pd/` still excluded). The
+  pin waits on the next ai-server deploy after Opentrons/opentrons#22898
 - `corpus_schema_version: 1`
 - Retrieval settings (kinds, chunking, enrichment, tokenizer)
 

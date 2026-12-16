@@ -14,14 +14,17 @@ sources:
     exclude_paths:
       - opentrons-ai-server/api/storage/docs/pd
     compatibility:
-      status: validated
+      status: partially-validated
       target_release: v10.2.0
       relationship: latest-ai-server-tag
       validation_record: compatibility/opentrons-ai-v1-v10.2.0.yaml
       notes: >
-        Curated Opentrons AI v1 protocol guides from the latest opentrons-ai-server
-        release tag (ai-server@0.0.24). Protocol Designer subtree (pd/) is excluded.
-        The guide files are unchanged from ai-server@0.0.22.
+        Latest deployed opentrons-ai-server tag (ai-server@0.0.24). Protocol
+        Designer subtree (pd/) is excluded. Guide files are unchanged from
+        ai-server@0.0.22. Do not publish 10.2.0-k1 on this pin. Wait for
+        https://github.com/Opentrons/opentrons/pull/22898 to merge and for the
+        following ai-server deploy, then bump this pin to that tag. That pull
+        request syncs these guides to mkdocs-2026-12-14.
 
   opentrons_docs:
     repository: https://github.com/Opentrons/opentrons
