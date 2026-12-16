@@ -6,7 +6,7 @@ source material (docs, Protocol API, shared-data, curated AI guides, and
 from `10.0.0-k5` Protocol Designer compatibility tables). From `10.0.0-k3` it
 also ships rendered docs (`canonical/`) and two BM25 indexes (`retrieval/`).
 No embeddings ship, and there is no hosted search service. The current corpus
-is `10.0.0-k5`.
+is `10.2.0-k1`.
 
 Canonical copies:
 
@@ -26,8 +26,8 @@ An immutable, versioned, source-linked compilation of:
 Distribution formats:
 
 ```text
-opentrons-knowledge-10.0.0-k5.tar.zst
-ghcr.io/opentrons/opentrons-knowledge:10.0.0-k5
+opentrons-knowledge-10.2.0-k1.tar.zst
+ghcr.io/opentrons/opentrons-knowledge:10.2.0-k1
 ```
 
 A current artifact has four layers for the same pins:
@@ -47,15 +47,15 @@ Earlier revisions are described in their own `corpora/<version>/RELEASE-NOTES.md
 
 ```bash
 # From a local build
-opentrons-knowledge pack --corpus dist/opentrons-knowledge-10.0.0-k5
+opentrons-knowledge pack --corpus dist/opentrons-knowledge-10.2.0-k1
 
 # Unpack a GitHub Release / local archive
-opentrons-knowledge unpack dist/opentrons-knowledge-10.0.0-k5.tar.zst --output dist
+opentrons-knowledge unpack dist/opentrons-knowledge-10.2.0-k1.tar.zst --output dist
 
 # Or pull from GHCR (requires oras on PATH)
-opentrons-knowledge pull 10.0.0-k5 --output dist
+opentrons-knowledge pull 10.2.0-k1 --output dist
 
-opentrons-knowledge validate --corpus dist/opentrons-knowledge-10.0.0-k5
+opentrons-knowledge validate --corpus dist/opentrons-knowledge-10.2.0-k1
 ```
 
 Pin the corpus version to the Opentrons software release you target.

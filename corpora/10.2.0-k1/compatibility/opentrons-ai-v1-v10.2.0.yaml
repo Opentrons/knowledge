@@ -1,0 +1,16 @@
+source_key: opentrons_ai_v1
+target_release: v10.2.0
+status: validated
+relationship: latest-ai-server-tag
+validated_on: "2026-12-16"
+notes: >
+  Curated Opentrons AI v1 protocol guides from the latest opentrons-ai-server
+  tag ai-server@0.0.24 (commit 84745e8c1bb147a44975a89c42e0dfec4b248134).
+  Protocol Designer subtree (pd/) is excluded and must not appear in the corpus.
+  The files under opentrons-ai-server/api/storage/docs are unchanged from
+  ai-server@0.0.22.
+known_gaps:
+  - Guides are not automatically version-gated to Protocol API releases
+  - AI server tag is independent of the robot-stack v10.2.0 pin
+  - Official MkDocs for 10.2.0 documents apiLevel 2.31; curated examples may
+    still target earlier apiLevel strings until refreshed on a new ai-server tag

@@ -4,8 +4,8 @@ Findings from inspecting the local Opentrons monorepo at
 `/Users/joshmcvey/github/opentrons/opentrons` for the first corpus target
 `9.1.1-k1` (Opentrons release `v9.1.1`).
 
-Current pins are `corpora/10.0.0-k5/source-manifest.yaml` (`v10.0.0`,
-`mkdocs-2026-09-30`, `ai-server@0.0.22`, `protocol-designer@9.0.1`). This page
+Current pins are `corpora/10.2.0-k1/source-manifest.yaml` (`v10.2.0`,
+`mkdocs-2026-12-14`, `ai-server@0.0.24`, `protocol-designer@9.0.1`). This page
 records why the `9.1.1-k1` docs pin is not the release commit. That reason
 still holds: the docs tag and the robot-software tag move on different
 schedules. The Protocol Designer allowlist is pinned the same way as the
@@ -80,6 +80,41 @@ The post-release MkDocs deploy tag `mkdocs-2026-09-30` reports the same
 metadata and includes doc updates after the stack release. We still pin the
 deploy tag (relationship `docs-deploy-tag-for-10.0.x`) so the corpus tracks
 production docs, not only the release commit snapshot.
+
+## Resolved Pins for `10.2.0-k1`
+
+| Source | Pin | Commit | Compatibility |
+|--------|-----|--------|---------------|
+| Protocol API | tag `v10.2.0` | `2b1f7fdafc22ab8de8c1b4ce679afb63347692bc` | `exact-release` |
+| Shared data | same as release | `2b1f7fdafc22ab8de8c1b4ce679afb63347692bc` | `exact-release` |
+| Public docs | tag `mkdocs-2026-12-14` | `d8e2541e5b8cb65be0c873f085ac2b69cea1ca7b` | `validated` |
+| Opentrons AI v1 guides | tag `ai-server@0.0.24` | `84745e8c1bb147a44975a89c42e0dfec4b248134` | `validated` |
+| Protocol Designer | tag `protocol-designer@9.0.1` | `677274a40c5d22044c4efe7365d4904a56eeefd4` | `validated` |
+
+At `v10.2.0`, `docs/mkdocs.yml` still reports:
+
+```text
+apiLevel: 2.30
+robot_stack_version: 10.0.0
+```
+
+That tag also has no `docs/vacuum/` manual. The latest production deploy,
+`mkdocs-2026-12-14` (branch `docs-release-10.2.0`), reports:
+
+```text
+apiLevel: 2.31
+robot_stack_version: 10.2.0
+```
+
+on the monorepo site. The standalone `docs/python-api/mkdocs.yml` on that same
+tag still says `2.30` / `10.0.0`. The corpus renders the monorepo site.
+`MAX_SUPPORTED_VERSION` in Protocol API source is `APIVersion(2, 31)` on both
+`v10.0.0` and `v10.2.0`.
+
+Schema 2 labware load names go from 154 on `v10.0.0` to 162 on `v10.2.0`.
+The latest production Protocol Designer tag is still `protocol-designer@9.0.1`.
+AI guide files are unchanged from `ai-server@0.0.22`; the pin moves to the
+latest tag, `ai-server@0.0.24`.
 
 ## Source Repositories
 
@@ -288,7 +323,8 @@ labware already placed, step-form errors) are not tables and are not exported.
 
 The tables do not produce entities, relationships, retrieval documents, or
 chunks. `tests/integration/test_protocol_designer_tables.py` reads the built
-`dist/opentrons-knowledge-10.0.0-k5` package. A missing build fails the test.
+package for the highest corpus version (`dist/opentrons-knowledge-10.2.0-k1`).
+A missing build fails the test.
 
 ## Duplicate-Content Risks
 
