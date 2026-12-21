@@ -12,14 +12,14 @@ MCP server, or lookup SDK. The same corpus directory is published as both a
 Human-readable identity:
 
 ```text
-opentrons-knowledge:10.0.0-k5
+opentrons-knowledge:10.2.0-k1
 ```
 
 Published locations (current corpus; the pattern is the same for every revision):
 
 ```text
-opentrons-knowledge-10.0.0-k5.tar.zst
-ghcr.io/opentrons/opentrons-knowledge:10.0.0-k5
+opentrons-knowledge-10.2.0-k1.tar.zst
+ghcr.io/opentrons/opentrons-knowledge:10.2.0-k1
 ghcr.io/opentrons/opentrons-knowledge@sha256:<digest>
 ```
 

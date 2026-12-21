@@ -217,6 +217,40 @@ def test_load_real_1000_k5_manifest() -> None:
     assert manifest.retrieval == k4.retrieval
 
 
+def test_load_real_1020_k1_manifest() -> None:
+    path = Path(__file__).resolve().parents[2] / "corpora" / "10.2.0-k1" / "source-manifest.yaml"
+    manifest = load_source_manifest(path)
+    assert manifest.corpus.version == "10.2.0-k1"
+    assert manifest.corpus.target_opentrons_release == "v10.2.0"
+    assert manifest.sources["protocol_api"].tag == "v10.2.0"
+    assert manifest.sources["protocol_api"].commit.startswith("2b1f7fda")
+    assert manifest.sources["shared_data"].commit == manifest.sources["protocol_api"].commit
+    assert manifest.sources["opentrons_docs"].tag == "mkdocs-2026-12-14"
+    assert manifest.sources["opentrons_docs"].commit.startswith("d8e2541e")
+    assert manifest.sources["opentrons_docs"].compatibility.status == CompatibilityStatus.VALIDATED
+    assert manifest.sources["opentrons_docs"].compatibility.target_release == "v10.2.0"
+    assert manifest.sources["opentrons_ai_v1"].tag is None
+    assert manifest.sources["opentrons_ai_v1"].commit == (
+        "1b74e9d0b7fd47b15ad8725cfa7ac8d248e07766"
+    )
+    assert manifest.sources["opentrons_ai_v1"].compatibility.status == CompatibilityStatus.VALIDATED
+    assert (
+        manifest.sources["opentrons_ai_v1"].compatibility.relationship
+        == "edge-commit-after-ai-docs-sync"
+    )
+    assert "pd" in "".join(manifest.sources["opentrons_ai_v1"].exclude_paths)
+    designer = manifest.sources["protocol_designer"]
+    assert designer.tag == "protocol-designer@9.0.1"
+    assert designer.commit == "677274a40c5d22044c4efe7365d4904a56eeefd4"
+    record = designer.compatibility.validation_record
+    assert record == "compatibility/protocol-designer-v10.2.0.yaml"
+    assert record is not None
+    assert (path.parent / record).is_file()
+    assert manifest.protocol_designer_tables is not None
+    assert manifest.rendered_docs is not None
+    assert manifest.retrieval is not None
+
+
 def test_protocol_designer_tables_require_declared_sources() -> None:
     path = Path(__file__).resolve().parents[2] / "corpora" / "10.0.0-k5" / "source-manifest.yaml"
     data = load_source_manifest(path).model_dump(mode="json")

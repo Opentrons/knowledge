@@ -48,11 +48,33 @@ def test_canonical_docs_match_the_corpus_pin() -> None:
     assert len(documents) == manifest.document_count
     assert [d.page_path for d in documents if d.source.markdown_path is None] == []
 
+    vacuum_module = find_document(documents, "python-api/modules/vacuum/")
+    vacuum_examples = find_document(documents, "python-api/examples/vacuum-module/")
+    vacuum_reference = find_document(documents, "python-api/reference/vacuum/")
+    assert vacuum_module is not None and vacuum_module.search_exclude is False
+    assert vacuum_examples is not None and vacuum_examples.search_exclude is False
+    assert vacuum_reference is not None
+    pressure = next(
+        section
+        for section in vacuum_reference.sections
+        if section.api
+        and section.api.qualified_name
+        == "opentrons.protocol_api.VacuumModuleContext.start_set_vacuum_pressure"
+    )
+    signature = pressure.blocks[0]
+    assert isinstance(signature, CodeBlock) and signature.role == "signature"
+    assert signature.code.startswith("start_set_vacuum_pressure(")
+    module_code = [
+        block.code
+        for section in vacuum_module.sections
+        for block in iter_blocks(section.blocks)
+        if isinstance(block, CodeBlock)
+    ]
+    assert any('module_name="vacuumModuleV1"' in code for code in module_code)
+    assert any("start_set_vacuum_pressure(" in code for code in module_code)
+
     excluded = {d.page_path for d in documents if d.search_exclude}
-    assert excluded == {
-        "python-api/modules/vacuum/",
-        "python-api/reference/vacuum/",
-    }
+    assert excluded == {vacuum_reference.page_path}
     assert {entry.page_path for entry in manifest.documents if entry.search_exclude} == excluded
     assert {page.html_path for page in manifest.excluded_pages} >= {
         "404.html",

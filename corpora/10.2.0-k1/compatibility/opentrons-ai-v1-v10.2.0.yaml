@@ -1,0 +1,19 @@
+source_key: opentrons_ai_v1
+target_release: v10.2.0
+status: validated
+relationship: edge-commit-after-ai-docs-sync
+validated_on: "2026-12-21"
+notes: >
+  Curated Opentrons AI v1 protocol guides from edge commit
+  1b74e9d0b7fd47b15ad8725cfa7ac8d248e07766, the merge of
+  Opentrons/opentrons#22898 (2026-12-17). That commit syncs the guides to
+  mkdocs-2026-12-14, including vacuum_module_usage.md. The latest deployed
+  ai-server tag is still ai-server@0.0.24 and does not contain this sync.
+  No tag is recorded because none exists yet. Protocol Designer subtree
+  (pd/) is excluded and must not appear in the corpus. On 2026-12-21,
+  origin/edge at 3f5833b7e13e97bf2b923addf746a713b5e15cff has the same
+  opentrons-ai-server/api/storage/docs tree as this commit.
+known_gaps:
+  - Guides are not automatically version-gated to Protocol API releases
+  - This pin is an edge commit, not an ai-server release tag
+  - AI server deploy is independent of the robot-stack v10.2.0 pin

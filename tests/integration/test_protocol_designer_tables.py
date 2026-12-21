@@ -44,7 +44,7 @@ RAW_PATHS = [
 ]
 PIN = "677274a40c5d22044c4efe7365d4904a56eeefd4"
 TAG = "protocol-designer@9.0.1"
-SHARED_COMMIT = "e8c6d0a424c25fff1604e2a02e4ccaedac95b9af"
+SHARED_COMMIT = "2b1f7fdafc22ab8de8c1b4ce679afb63347692bc"
 
 FLEX_STACKER = [
     "biorad_384_wellplate_50ul",
@@ -119,7 +119,7 @@ def test_package_contains_the_raw_sources_and_the_json() -> None:
         "tag": TAG,
     }
     assert manifest["labware_definitions"]["commit"] == SHARED_COMMIT
-    assert manifest["labware_definitions"]["tag"] == "v10.0.0"
+    assert manifest["labware_definitions"]["tag"] == "v10.2.0"
     packaged = sorted(path.relative_to(RAW).as_posix() for path in RAW.rglob("*.ts"))
     assert packaged == RAW_PATHS
     for rel in RAW_PATHS:
@@ -174,14 +174,14 @@ def test_allowlist_and_predicate_keep_their_differences() -> None:
     assert allowlist["absorbanceReaderType"] == [
         "opentrons_flex_lid_absorbance_plate_reader_module"
     ]
-    assert len(by_module["absorbanceReaderType"]) == 23
+    assert len(by_module["absorbanceReaderType"]) == 25
     assert by_module["absorbanceReaderType"] != allowlist["absorbanceReaderType"]
-    assert len(by_module["flexStackerModuleType"]) == 71
+    assert len(by_module["flexStackerModuleType"]) == 77
     assert set(FLEX_STACKER) <= set(by_module["flexStackerModuleType"])
-    assert compatible["labware_definitions"]["count"] == 154
+    assert compatible["labware_definitions"]["count"] == 162
     assert compatible["adapter_96_channel"] == "opentrons_flex_96_tiprack_adapter"
     assert "opentrons_flex_96_tiprack_adapter" in compatible["by_adapter"]
-    assert len(compatible["by_adapter"]) == 55
+    assert len(compatible["by_adapter"]) == 60
 
 
 def test_models_slots_limits_and_pipettes() -> None:
@@ -288,13 +288,13 @@ def test_every_table_cites_the_pin_and_uses_runtime_keys() -> None:
     assert not [key for key in keys if _IDENTIFIER.search(key)]
 
 
-def test_record_counts_match_the_k5_package() -> None:
-    """Entity, relationship, and retrieval counts stay at the k4 baseline."""
+def test_record_counts_match_the_10_2_0_package() -> None:
+    """Counts for shared-data v10.2.0 and the mkdocs-2026-12-14 docs pin."""
     manifest = load_yaml(CORPUS / "manifest.yaml")
     counts = manifest["record_counts"]
-    assert counts["entities"] == 445
-    assert counts["relationships"] == 29046
-    assert counts["retrieval_documents"] == 1916
-    assert counts["retrieval_chunks"] == 2063
-    assert counts["raw_files"] == 1235
-    assert counts["source_files"] == 1268
+    assert counts["entities"] == 453
+    assert counts["relationships"] == 29893
+    assert counts["retrieval_documents"] == 2039
+    assert counts["retrieval_chunks"] == 2189
+    assert counts["raw_files"] == 1251
+    assert counts["source_files"] == 1284

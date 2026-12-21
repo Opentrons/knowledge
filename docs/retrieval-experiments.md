@@ -1,9 +1,9 @@
 # Retrieval Experiments: What We Tried and Why We Ship What We Ship
 
 Measured on `10.0.0-k3` (docs `mkdocs-2026-09-30` @ `00f1431b`, Protocol API and
-shared-data `v10.0.0` @ `e8c6d0a4`, AI guides `ai-server@0.0.22`). The current
-corpus is `10.0.0-k5`; its retrieval bundle uses this configuration and the
-same document and chunk counts.
+shared-data `v10.0.0` @ `e8c6d0a4`, AI guides `ai-server@0.0.22`). `10.2.0-k1`
+reuses this configuration and re-runs the experiment grid into its own
+`reports/retrieval-eval.json`. Document and chunk counts follow the 10.2.0 pins.
 Report: `reports/retrieval-eval.json` in the corpus. Re-run with
 `just retrieval-experiment`. The design is in
 [retrieval-design.md](retrieval-design.md).

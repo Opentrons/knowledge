@@ -38,7 +38,7 @@ After `main` is green:
 ```bash
 gh workflow run publish.yml \
   --repo Opentrons/knowledge \
-  -f corpus_version=10.0.0-k5 \
+  -f corpus_version=10.2.0-k1 \
   -f confirm=publish
 ```
 

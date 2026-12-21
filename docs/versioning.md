@@ -15,7 +15,7 @@ Four independent version axes:
 <opentrons-release>-k<knowledge-revision>
 ```
 
-Examples: `9.1.1-k1`, `10.0.0-k1`, `10.0.0-k2`, `10.0.0-k3`, `10.0.0-k5` (current).
+Examples: `9.1.1-k1`, `10.0.0-k1`, `10.0.0-k2`, `10.0.0-k3`, `10.0.0-k5`, `10.2.0-k1` (current).
 
 Do **not** encode source commits in the public version. Exact source identity
 belongs in the source manifest and corpus manifest.
@@ -27,14 +27,14 @@ same Opentrons release.
 ## Git Release Tag
 
 ```text
-knowledge-v10.0.0-k5
+knowledge-v10.2.0-k1
 ```
 
 ## Published artifacts
 
 ```text
-opentrons-knowledge-10.0.0-k5.tar.zst
-ghcr.io/opentrons/opentrons-knowledge:10.0.0-k5
+opentrons-knowledge-10.2.0-k1.tar.zst
+ghcr.io/opentrons/opentrons-knowledge:10.2.0-k1
 ```
 
 Published tags and release assets are immutable. Replacing a released filename
