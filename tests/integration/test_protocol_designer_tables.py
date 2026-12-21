@@ -293,8 +293,8 @@ def test_record_counts_match_the_10_2_0_package() -> None:
     manifest = load_yaml(CORPUS / "manifest.yaml")
     counts = manifest["record_counts"]
     assert counts["entities"] == 453
-    assert counts["relationships"] == 29738
+    assert counts["relationships"] == 29893
     assert counts["retrieval_documents"] == 2039
     assert counts["retrieval_chunks"] == 2189
-    assert counts["raw_files"] == 1250
-    assert counts["source_files"] == 1283
+    assert counts["raw_files"] == 1251
+    assert counts["source_files"] == 1284

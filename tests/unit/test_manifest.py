@@ -229,11 +229,14 @@ def test_load_real_1020_k1_manifest() -> None:
     assert manifest.sources["opentrons_docs"].commit.startswith("d8e2541e")
     assert manifest.sources["opentrons_docs"].compatibility.status == CompatibilityStatus.VALIDATED
     assert manifest.sources["opentrons_docs"].compatibility.target_release == "v10.2.0"
-    assert manifest.sources["opentrons_ai_v1"].tag == "ai-server@0.0.24"
-    assert manifest.sources["opentrons_ai_v1"].commit.startswith("84745e8c")
+    assert manifest.sources["opentrons_ai_v1"].tag is None
+    assert manifest.sources["opentrons_ai_v1"].commit == (
+        "1b74e9d0b7fd47b15ad8725cfa7ac8d248e07766"
+    )
+    assert manifest.sources["opentrons_ai_v1"].compatibility.status == CompatibilityStatus.VALIDATED
     assert (
-        manifest.sources["opentrons_ai_v1"].compatibility.status
-        == CompatibilityStatus.PARTIALLY_VALIDATED
+        manifest.sources["opentrons_ai_v1"].compatibility.relationship
+        == "edge-commit-after-ai-docs-sync"
     )
     assert "pd" in "".join(manifest.sources["opentrons_ai_v1"].exclude_paths)
     designer = manifest.sources["protocol_designer"]

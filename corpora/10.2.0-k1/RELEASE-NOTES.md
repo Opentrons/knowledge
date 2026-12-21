@@ -8,7 +8,7 @@ Target Opentrons release: **v10.2.0**
 |--------|-----|
 | Protocol API + shared-data | `v10.2.0` @ `2b1f7fdafc22ab8de8c1b4ce679afb63347692bc` |
 | Official docs | `mkdocs-2026-12-14` @ `d8e2541e5b8cb65be0c873f085ac2b69cea1ca7b` |
-| Opentrons AI v1 guides | `ai-server@0.0.24` @ `84745e8c1bb147a44975a89c42e0dfec4b248134` (`pd/` excluded) |
+| Opentrons AI v1 guides | edge `1b74e9d0b7fd47b15ad8725cfa7ac8d248e07766` (`pd/` excluded) |
 | Protocol Designer | `protocol-designer@9.0.1` @ `677274a40c5d22044c4efe7365d4904a56eeefd4` |
 
 Resolved on 2026-12-16 from the Opentrons remote.
@@ -31,14 +31,15 @@ On 2026-12-16 the latest production `protocol-designer@X.Y.Z` tag is still
 ignored. The pin is independent of the robot-stack `v10.2.0` pin. Predicates
 run the v9.0.1 functions against shared-data `v10.2.0`.
 
-The latest deployed `ai-server@*` tag is `ai-server@0.0.24`. Files under
-`opentrons-ai-server/api/storage/docs` are unchanged from `ai-server@0.0.22`.
-`pd/` stays excluded. That tag does not include the guide sync in
-[Opentrons/opentrons#22898](https://github.com/Opentrons/opentrons/pull/22898),
-which updates these guides to `mkdocs-2026-12-14`. Do not publish this corpus
-until that pull request merges and the next `ai-server@*` tag is deployed.
-Replace this pin with that tag before publication. The pin is
-`partially-validated` until then.
+The AI guides are pinned to edge commit
+`1b74e9d0b7fd47b15ad8725cfa7ac8d248e07766`, the merge of
+[Opentrons/opentrons#22898](https://github.com/Opentrons/opentrons/pull/22898)
+on 2026-12-17. That commit syncs the guides to `mkdocs-2026-12-14` and adds
+`vacuum_module_usage.md`. No `ai-server@*` tag contains the sync yet; the
+latest deployed tag is still `ai-server@0.0.24`. The pin is the commit, with
+no tag. On 2026-12-21, `origin/edge` at
+`3f5833b7e13e97bf2b923addf746a713b5e15cff` has the same
+`opentrons-ai-server/api/storage/docs` tree. `pd/` stays excluded.
 
 ## What changed from 10.0.0-k5
 
@@ -89,8 +90,8 @@ is in search. `python-api/reference/vacuum/` stays excluded.
 ### Unchanged pins
 
 - Protocol Designer tag and commit, and the raw TypeScript paths
-- AI v1 guide file bytes on the deployed tag (`pd/` still excluded). The
-  pin waits on the next ai-server deploy after Opentrons/opentrons#22898
+- AI v1 guides now come from the edge commit that merged
+  Opentrons/opentrons#22898. `pd/` stays excluded.
 - `corpus_schema_version: 1`
 - Retrieval settings (kinds, chunking, enrichment, tokenizer)
 
@@ -99,12 +100,12 @@ is in search. `python-api/reference/vacuum/` stays excluded.
 | Records | 10.0.0-k5 | 10.2.0-k1 |
 |---------|-----------|-----------|
 | Entities | 445 | 453 |
-| Relationships | 29046 | 29738 |
+| Relationships | 29046 | 29893 |
 | Retrieval documents | 1916 | 2039 |
 | Retrieval chunks | 2063 | 2189 |
 | Canonical documents | 276 | 295 |
-| Raw files | 1235 | 1250 |
-| Source files | 1268 | 1283 |
+| Raw files | 1235 | 1251 |
+| Source files | 1268 | 1284 |
 
 ## Build
 
@@ -127,8 +128,8 @@ Local pack (not published):
 
 ```text
 dist/opentrons-knowledge-10.2.0-k1.tar.zst
-sha256:9eacdd290cb8c19c28c73605124ea58d9c5e0b913c7447b3dfce51097b246fd5
-105372442 bytes
+sha256:ca8f7a998625357a1bf2bb4d4250ece20762f3dbc88d1c5317f8e16f34ab9551
+105396199 bytes
 ```
 
-Directory digest from `verify`: `sha256:2a9952b7ea21be77aadc0da8baf10a5a1de919dd1266016186e0c0056135942e`
+Directory digest from `verify`: `sha256:ad145818b4a35dfa1b0a87d18dc44173d56cf09d34860f1c8962afadf71e2d6a`

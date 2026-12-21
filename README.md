@@ -140,7 +140,7 @@ just ci            # lint, typecheck, test, fixture corpus
 
 Requires a local clone of [Opentrons/opentrons](https://github.com/Opentrons/opentrons)
 with the tags pinned in `corpora/10.2.0-k1/source-manifest.yaml`
-(`v10.2.0`, `mkdocs-2026-12-14`, `ai-server@0.0.24`, `protocol-designer@9.0.1`).
+(`v10.2.0`, `mkdocs-2026-12-14`, edge `1b74e9d0` for the AI guides, `protocol-designer@9.0.1`).
 Evaluating the Protocol Designer tables needs Node.js >= 24.22.1, the version
 on Opentrons `edge`.
 

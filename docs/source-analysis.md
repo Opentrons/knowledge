@@ -5,7 +5,7 @@ Findings from inspecting the local Opentrons monorepo at
 `9.1.1-k1` (Opentrons release `v9.1.1`).
 
 Current pins are `corpora/10.2.0-k1/source-manifest.yaml` (`v10.2.0`,
-`mkdocs-2026-12-14`, `ai-server@0.0.24`, `protocol-designer@9.0.1`). This page
+`mkdocs-2026-12-14`, edge `1b74e9d0`, `protocol-designer@9.0.1`). This page
 records why the `9.1.1-k1` docs pin is not the release commit. That reason
 still holds: the docs tag and the robot-software tag move on different
 schedules. The Protocol Designer allowlist is pinned the same way as the
@@ -88,7 +88,7 @@ production docs, not only the release commit snapshot.
 | Protocol API | tag `v10.2.0` | `2b1f7fdafc22ab8de8c1b4ce679afb63347692bc` | `exact-release` |
 | Shared data | same as release | `2b1f7fdafc22ab8de8c1b4ce679afb63347692bc` | `exact-release` |
 | Public docs | tag `mkdocs-2026-12-14` | `d8e2541e5b8cb65be0c873f085ac2b69cea1ca7b` | `validated` |
-| Opentrons AI v1 guides | tag `ai-server@0.0.24` | `84745e8c1bb147a44975a89c42e0dfec4b248134` | `partially-validated` |
+| Opentrons AI v1 guides | edge commit, no tag | `1b74e9d0b7fd47b15ad8725cfa7ac8d248e07766` | `validated` |
 | Protocol Designer | tag `protocol-designer@9.0.1` | `677274a40c5d22044c4efe7365d4904a56eeefd4` | `validated` |
 
 At `v10.2.0`, `docs/mkdocs.yml` still reports:
@@ -113,11 +113,13 @@ tag still says `2.30` / `10.0.0`. The corpus renders the monorepo site.
 
 Schema 2 labware load names go from 154 on `v10.0.0` to 162 on `v10.2.0`.
 The latest production Protocol Designer tag is still `protocol-designer@9.0.1`.
-AI guide files are unchanged from `ai-server@0.0.22`; the pin is the latest
-deployed tag, `ai-server@0.0.24`. Publication waits for
-[Opentrons/opentrons#22898](https://github.com/Opentrons/opentrons/pull/22898)
-to merge and for the next `ai-server@*` deploy, which syncs these guides to
-`mkdocs-2026-12-14`. Bump the pin to that tag before publishing.
+AI guides are pinned to edge commit
+`1b74e9d0b7fd47b15ad8725cfa7ac8d248e07766`, the merge of
+[Opentrons/opentrons#22898](https://github.com/Opentrons/opentrons/pull/22898).
+That commit syncs the guides to `mkdocs-2026-12-14`. The latest deployed
+`ai-server@*` tag is still `ai-server@0.0.24` and does not contain the sync,
+so this source has a commit and no tag. On 2026-12-21 the same docs tree is
+on `origin/edge`.
 
 ## Source Repositories
 

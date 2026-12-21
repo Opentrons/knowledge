@@ -7,24 +7,23 @@ corpus:
 sources:
   opentrons_ai_v1:
     repository: https://github.com/Opentrons/opentrons
-    tag: ai-server@0.0.24
-    commit: 84745e8c1bb147a44975a89c42e0dfec4b248134
+    commit: 1b74e9d0b7fd47b15ad8725cfa7ac8d248e07766
     paths:
       - opentrons-ai-server/api/storage/docs
     exclude_paths:
       - opentrons-ai-server/api/storage/docs/pd
     compatibility:
-      status: partially-validated
+      status: validated
       target_release: v10.2.0
-      relationship: latest-ai-server-tag
+      relationship: edge-commit-after-ai-docs-sync
       validation_record: compatibility/opentrons-ai-v1-v10.2.0.yaml
       notes: >
-        Latest deployed opentrons-ai-server tag (ai-server@0.0.24). Protocol
-        Designer subtree (pd/) is excluded. Guide files are unchanged from
-        ai-server@0.0.22. Do not publish 10.2.0-k1 on this pin. Wait for
-        https://github.com/Opentrons/opentrons/pull/22898 to merge and for the
-        following ai-server deploy, then bump this pin to that tag. That pull
-        request syncs these guides to mkdocs-2026-12-14.
+        Curated Opentrons AI v1 protocol guides from edge commit
+        1b74e9d0b7fd47b15ad8725cfa7ac8d248e07766, the merge of
+        Opentrons/opentrons#22898. No ai-server tag contains that sync yet.
+        Protocol Designer subtree (pd/) is excluded. On 2026-12-21,
+        opentrons-ai-server/api/storage/docs on origin/edge
+        (3f5833b7e13e97bf2b923addf746a713b5e15cff) matches this commit.
 
   opentrons_docs:
     repository: https://github.com/Opentrons/opentrons
